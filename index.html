@@ -1,53 +1,896 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meine Website</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zucker in Ern&auml;hrung und Gehirn</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
-      color: #222;
-      margin: 0;
-      padding: 40px;
+    /* Designsystem: Farben, Abstaende und Schatten zentral steuern */
+    :root {
+      --primary-color: #0e5f68;
+      --secondary-color: #d95f35;
+      --accent-color: #f4b942;
+      --deep-color: #102a43;
+      --ink-color: #1f2933;
+      --muted-color: #5d6b78;
+      --surface-color: #ffffff;
+      --soft-surface: #f4faf8;
+      --blue-surface: #eaf6fb;
+      --warm-surface: #fff6eb;
+      --line-color: #d9e7e5;
+      --success-color: #207a4d;
+      --error-color: #b83b35;
+      --shadow: 0 22px 55px rgba(16, 42, 67, 0.13);
+      --max-width: 1180px;
+      --radius: 8px;
     }
 
-    .box {
-      max-width: 800px;
-      margin: auto;
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink-color);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(1rem, 0.96rem + 0.22vw, 1.12rem);
+      line-height: 1.7;
+      background: var(--surface-color);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    /* Hero mit echtem Bildmotiv statt Platzhalter */
+    header {
+      position: relative;
+      min-height: min(620px, 82vh);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: #ffffff;
+      background: #102a43;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.92;
+    }
+
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(10, 33, 52, 0.9) 0%, rgba(10, 33, 52, 0.72) 34%, rgba(10, 33, 52, 0.18) 72%),
+        linear-gradient(0deg, rgba(10, 33, 52, 0.7) 0%, rgba(10, 33, 52, 0) 45%);
+    }
+
+    .hero-inner {
+      position: relative;
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+      padding: clamp(4rem, 7vw, 6rem) 1.25rem clamp(2.4rem, 4vw, 3.5rem);
+    }
+
+    .eyebrow {
+      max-width: fit-content;
+      margin: 0 0 1rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      color: #e8fbf8;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     h1 {
-      color: #0066cc;
+      max-width: 790px;
+      font-size: clamp(2.6rem, 7vw, 5.4rem);
+      font-weight: 900;
+    }
+
+    .lead {
+      max-width: 740px;
+      margin-top: 1.2rem;
+      color: #e9f8ff;
+      font-size: clamp(1.08rem, 1rem + 0.55vw, 1.5rem);
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.65rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-points li {
+      padding: 0.58rem 0.78rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line-color);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .nav-inner a {
+      padding: 0.45rem 0.72rem;
+      border-radius: 999px;
+      color: var(--deep-color);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-inner a:hover,
+    .nav-inner a:focus-visible {
+      background: var(--primary-color);
+      color: #ffffff;
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    main {
+      background: var(--surface-color);
+    }
+
+    section {
+      scroll-margin-top: 5.5rem;
+      padding: clamp(2.1rem, 4.2vw, 3.4rem) 1.25rem;
+    }
+
+    section:nth-of-type(odd) {
+      background: var(--surface-color);
+    }
+
+    section:nth-of-type(even) {
+      background: var(--soft-surface);
+    }
+
+    .section-inner {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section-kicker {
+      margin-bottom: 0.65rem;
+      color: var(--secondary-color);
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    section h2 {
+      max-width: 920px;
+      color: var(--deep-color);
+      font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+      font-weight: 900;
+    }
+
+    .section-intro {
+      max-width: 850px;
+      margin-top: 0.9rem;
+      color: var(--muted-color);
+      font-size: clamp(1.04rem, 1rem + 0.32vw, 1.28rem);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.86fr);
+      gap: clamp(1.6rem, 4vw, 3.6rem);
+      align-items: center;
+    }
+
+    .prose {
+      max-width: 760px;
+    }
+
+    .prose p {
+      color: #283845;
+    }
+
+    .definition {
+      display: inline;
+      padding: 0.08rem 0.32rem;
+      border-radius: 0.28rem;
+      background: #e9f8f5;
+      color: #0c5961;
+      font-weight: 800;
+    }
+
+    .visual-frame {
+      margin: 0;
+    }
+
+    .bild-placeholder {
+      width: 100%;
+      border: 1px solid rgba(14, 95, 104, 0.16);
+      border-radius: var(--radius);
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    figcaption {
+      margin-top: 0.7rem;
+      color: var(--muted-color);
+      font-size: 0.93rem;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .fact {
+      min-height: 100%;
+      padding: 1.15rem;
+      border: 1px solid var(--line-color);
+      border-radius: var(--radius);
+      background: var(--surface-color);
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--primary-color);
+      font-size: 1.25rem;
+      line-height: 1.18;
+    }
+
+    .callout {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      border-left: 5px solid var(--secondary-color);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: var(--warm-surface);
+      color: #5d392b;
+    }
+
+    .video-card {
+      margin-top: 1.3rem;
+      padding: 1rem;
+      border: 1px solid var(--line-color);
+      border-radius: var(--radius);
+      background: var(--surface-color);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 5.5rem;
+    }
+
+    .video-card h3 {
+      margin-bottom: 0.45rem;
+      color: var(--deep-color);
+      font-size: 1.25rem;
+    }
+
+    .video-card p {
+      color: var(--muted-color);
+      font-size: 0.98rem;
+    }
+
+    .video-shell {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      background: #102a43;
+    }
+
+    .video-shell iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-source {
+      display: inline-block;
+      margin-top: 0.65rem;
+      color: var(--primary-color);
+      font-weight: 900;
+    }
+
+    /* Quiz: sofortige Rueckmeldung und Loesungsaufdeckung */
+    .quiz-wrap {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .quiz-card {
+      margin: 0;
+      padding: 1.15rem;
+      border: 1px solid var(--line-color);
+      border-radius: var(--radius);
+      background: var(--surface-color);
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .quiz-card.is-correct {
+      border-color: rgba(32, 122, 77, 0.55);
+      background: #f2fbf6;
+    }
+
+    .quiz-card.is-wrong {
+      border-color: rgba(184, 59, 53, 0.5);
+      background: #fff7f6;
+    }
+
+    legend {
+      padding: 0 0.35rem;
+      color: var(--deep-color);
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+
+    .answer {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.75rem;
+      align-items: start;
+      min-height: 100%;
+      padding: 0.85rem;
+      border: 1px solid var(--line-color);
+      border-radius: var(--radius);
+      background: #fbfdfd;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    }
+
+    .answer:hover {
+      border-color: rgba(14, 95, 104, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .answer input {
+      width: 1.08rem;
+      height: 1.08rem;
+      margin-top: 0.25rem;
+      accent-color: var(--primary-color);
+    }
+
+    .answer.correct-answer {
+      border-color: rgba(32, 122, 77, 0.72);
+      background: #eaf8f0;
+    }
+
+    .answer.correct-answer::after {
+      content: "richtige Loesung";
+      grid-column: 2;
+      width: fit-content;
+      margin-top: 0.15rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: var(--success-color);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .answer.wrong-answer {
+      border-color: rgba(184, 59, 53, 0.72);
+      background: #fff0ef;
+    }
+
+    .answer.wrong-answer::after {
+      content: "deine Auswahl";
+      grid-column: 2;
+      width: fit-content;
+      margin-top: 0.15rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: var(--error-color);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .feedback {
+      min-height: 1.7rem;
+      margin: 0.85rem 0 0;
+      color: var(--muted-color);
+      font-weight: 800;
+    }
+
+    .feedback.success {
+      color: var(--success-color);
+    }
+
+    .feedback.error {
+      color: var(--error-color);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      margin-top: 1.2rem;
     }
 
     button {
-      background-color: #0066cc;
-      color: white;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 8px;
+      min-height: 2.8rem;
+      padding: 0.72rem 1rem;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--deep-color);
+      color: #ffffff;
+      font: inherit;
+      font-weight: 900;
       cursor: pointer;
+      transition: background-color 160ms ease, transform 160ms ease;
     }
 
-    button:hover {
-      background-color: #004f99;
+    button:hover,
+    button:focus-visible {
+      background: var(--primary-color);
+      outline: 3px solid rgba(244, 185, 66, 0.55);
+      outline-offset: 2px;
+      transform: translateY(-1px);
+    }
+
+    #quiz-ergebnis {
+      margin: 0;
+      color: var(--deep-color);
+      font-weight: 900;
+    }
+
+    footer {
+      padding: 2rem 1.25rem;
+      background: #0b2831;
+      color: #dceeed;
+    }
+
+    .footer-inner {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    footer p {
+      margin: 0.2rem 0;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        min-height: 620px;
+      }
+
+      .split,
+      .fact-grid,
+      .answers {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+      }
+
+      .nav-inner a {
+        flex: 0 0 auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-inner {
+        padding-top: 4rem;
+      }
+
+      .hero-points li {
+        width: 100%;
+      }
+
+      section {
+        padding-inline: 1rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>Hallo, das ist meine erste Website!</h1>
-    <p>Diese Website wurde kostenlos mit GitHub Pages veröffentlicht.</p>
+  <header>
+    <img class="hero-backdrop" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDc2MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPkdlaGlybiB1bmQgWnVja2VyPC90aXRsZT4KICA8ZGVzYyBpZD0iZGVzYyI+SW5mb2dyYWZpc2NoZSBEYXJzdGVsbHVuZyBlaW5lcyBHZWhpcm5zIG5lYmVuIFp1Y2tlcnd1ZXJmZWxuIHVuZCBuZXVyb25hbGVuIE1hcmtpZXJ1bmdlbi48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q3ZjJmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNDgiIHN0b3AtY29sb3I9IiNmN2ZiZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZGZmNmVjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjdWJlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYzA2YiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlODc5MmQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzb2Z0IiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE0IiBzdGREZXZpYXRpb249IjE4IiBmbG9vZC1jb2xvcj0iIzEyMzQzYiIgZmxvb2Qtb3BhY2l0eT0iMC4xOCIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgoKICA8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIzNiIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSIxMDEwIiBjeT0iMTI2IiByPSI3NiIgZmlsbD0iI2Y0Yjk0MiIgb3BhY2l0eT0iMC4xOCIvPgogIDxjaXJjbGUgY3g9IjE1NiIgY3k9IjYyNiIgcj0iMTE4IiBmaWxsPSIjMTI2MTVmIiBvcGFjaXR5PSIwLjA4Ii8+CgogIDxnIGZpbHRlcj0idXJsKCNzb2Z0KSI+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDAgMTU4KSI+CiAgICAgIDxyZWN0IHg9IjAiIHk9IjIzOCIgd2lkdGg9IjY2IiBoZWlnaHQ9IjY2IiByeD0iOSIgZmlsbD0idXJsKCNjdWJlKSIgdHJhbnNmb3JtPSJyb3RhdGUoLTggMzMgMjcxKSIvPgogICAgICA8cmVjdCB4PSI1OSIgeT0iMTg1IiB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHJ4PSIxMCIgZmlsbD0idXJsKCNjdWJlKSIgdHJhbnNmb3JtPSJyb3RhdGUoMTIgOTUgMjIxKSIvPgogICAgICA8cmVjdCB4PSI5OCIgeT0iMjg2IiB3aWR0aD0iNzQiIGhlaWdodD0iNzQiIHJ4PSIxMCIgZmlsbD0idXJsKCNjdWJlKSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE2IDEzNSAzMjMpIi8+CiAgICAgIDxyZWN0IHg9IjE1MSIgeT0iMjIxIiB3aWR0aD0iNzgiIGhlaWdodD0iNzgiIHJ4PSIxMCIgZmlsbD0idXJsKCNjdWJlKSIgdHJhbnNmb3JtPSJyb3RhdGUoOCAxOTAgMjYwKSIvPgogICAgICA8cmVjdCB4PSIyMDIiIHk9IjMxMyIgd2lkdGg9IjcwIiBoZWlnaHQ9IjcwIiByeD0iOSIgZmlsbD0idXJsKCNjdWJlKSIgdHJhbnNmb3JtPSJyb3RhdGUoLTExIDIzNyAzNDgpIi8+CiAgICAgIDxyZWN0IHg9IjIzOSIgeT0iMTcxIiB3aWR0aD0iNzYiIGhlaWdodD0iNzYiIHJ4PSIxMCIgZmlsbD0idXJsKCNjdWJlKSIgdHJhbnNmb3JtPSJyb3RhdGUoMTYgMjc3IDIwOSkiLz4KICAgICAgPHJlY3QgeD0iMzA0IiB5PSIyNTgiIHdpZHRoPSI3OCIgaGVpZ2h0PSI3OCIgcng9IjEwIiBmaWxsPSJ1cmwoI2N1YmUpIiB0cmFuc2Zvcm09InJvdGF0ZSgtNyAzNDMgMjk3KSIvPgogICAgICA8cmVjdCB4PSIzNjQiIHk9IjE5NiIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMTAiIGZpbGw9InVybCgjY3ViZSkiIHRyYW5zZm9ybT0icm90YXRlKDEzIDQwMCAyMzIpIi8+CiAgICAgIDxyZWN0IHg9IjM4OSIgeT0iMzE3IiB3aWR0aD0iNjgiIGhlaWdodD0iNjgiIHJ4PSI5IiBmaWxsPSJ1cmwoI2N1YmUpIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTQgNDIzIDM1MSkiLz4KICAgICAgPHJlY3QgeD0iMjYwIiB5PSIzOTAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjkiIGZpbGw9InVybCgjY3ViZSkiIHRyYW5zZm9ybT0icm90YXRlKDkgMjkyIDQyMikiLz4KICAgICAgPHJlY3QgeD0iMTIwIiB5PSIzOTYiIHdpZHRoPSI1OCIgaGVpZ2h0PSI1OCIgcng9IjgiIGZpbGw9InVybCgjY3ViZSkiIHRyYW5zZm9ybT0icm90YXRlKC0xMiAxNDkgNDI1KSIvPgogICAgICA8ZyBvcGFjaXR5PSIwLjUiIHN0cm9rZT0iI2ZmZjdkZiIgc3Ryb2tlLXdpZHRoPSI0Ij4KICAgICAgICA8cGF0aCBkPSJNMjIgMjYyaDQwTTc5IDIwMmgzOE0xMTYgMzA1aDQ0TTE3MiAyMzloNDBNMjIwIDMzMWgzNE0zMjIgMjc3aDQwTTM4MyAyMTNoMzQiLz4KICAgICAgICA8cGF0aCBkPSJNMzkgMjUwdjM2TTk0IDE5NnY0ME0xNDEgMjkydjQ4TTE5MCAyMzV2NDZNMzQ2IDI2N3Y1NE00MDMgMjA0djQyIi8+CiAgICAgIDwvZz4KICAgICAgPGNpcmNsZSBjeD0iODAiIGN5PSIxNTUiIHI9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjg1Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjQ1MCIgY3k9IjQyNCIgcj0iMTMiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuOSIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjM3NCIgcj0iOSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC43MiIvPgogICAgICA8Y2lyY2xlIGN4PSI0ODgiIGN5PSIyNjAiIHI9IjgiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNzIiLz4KICAgIDwvZz4KCiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1ODUgMTE2KSI+CiAgICAgIDxwYXRoIGQ9Ik0yNTAgMjJjMTAzIDAgMTg3IDkxIDE4NyAyMDQgMCA0Ni0xNCA4OC0zOCAxMjEgMTIgMjMgMTggNDkgMTggNzYgMCA5Mi03MiAxNjctMTYxIDE2Ny0zOCAwLTczLTE0LTEwMC0zOC0yMiAxMy00OCAyMC03NSAyMC05MSAwLTE2NS03OC0xNjUtMTc0IDAtMzUgMTAtNjggMjctOTUtMTgtMzAtMjgtNjYtMjgtMTA0IDAtMTA5IDgzLTE5NyAxODUtMTk3IDM1IDAgNjggMTAgOTYgMjkgMTctNiAzNS05IDU0LTl6IiBmaWxsPSIjZjdmOGZiIiBzdHJva2U9IiNkN2RiZTQiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgICA8cGF0aCBkPSJNMTMyIDg4Yy01MCAzMi03NSA3NC03NSAxMjYgMCA0NCAxOSA3OCA1OCAxMDItMjggMzYtMzYgNzUtMjQgMTE4IDE1IDU0IDUzIDg4IDExNSAxMDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M3Y2NkNyIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxwYXRoIGQ9Ik0yNDYgNzBjLTMzIDI4LTQ0IDYzLTMzIDEwNSAxNCA1MyA1MSA4MSAxMTIgODQtNDggMjctNjkgNjctNjQgMTIxIDQgNTQgMzIgOTMgODUgMTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNjN2NjZDciIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMTc1IDU2YzI1IDM0IDI1IDcwIDAgMTA4LTI1IDM4LTI0IDc2IDUgMTE1IDI5IDM5IDI4IDgwLTQgMTIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGQ4ZTEiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMzIxIDExM2M0OCAzMSA2NiA3MiA1NSAxMjEtMTAgNDUtNDIgNzQtOTUgODcgNDEgMjIgNjEgNTYgNjAgMTAyLTEgNDgtMjUgODItNzIgMTAyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGQ4ZTEiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNOTIgMjMwYzM3LTEwIDcwIDAgOTggMzFNMTA2IDM2OGMzOC0yMiA3OS0yMCAxMjMgOE0yMzkgMjAyYzM4LTggNzMgMyAxMDUgMzNNMjExIDQzMWMzNy0yMiA3Ny0yMyAxMjAtMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2ZkNGRlIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwvZz4KICA8L2c+CgogIDxnIG9wYWNpdHk9IjAuNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMzU1NyIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0iTTE3MCAxODJjODIgMzIgMTQzIDc5IDE4NCAxNDEiLz4KICAgIDxwYXRoIGQ9Ik0xMTYgNTc2Yzk1LTcxIDE4My0xMTAgMjY0LTExNiIvPgogICAgPHBhdGggZD0iTTkxMiAyMDhjNjktMjYgMTI4LTMxIDE3Ny0xNCIvPgogICAgPHBhdGggZD0iTTg4MCA1NjBjNzYgMzggMTQxIDUxIDE5NyAzNyIvPgogIDwvZz4KICA8ZyBvcGFjaXR5PSIwLjc4Ij4KICAgIDxjaXJjbGUgY3g9IjE3MCIgY3k9IjE4MiIgcj0iMTIiIGZpbGw9IiMwZjM1NTciLz4KICAgIDxjaXJjbGUgY3g9IjM1NCIgY3k9IjMyMyIgcj0iMTIiIGZpbGw9IiMwZjM1NTciLz4KICAgIDxjaXJjbGUgY3g9IjM4MCIgY3k9IjQ2MCIgcj0iMTIiIGZpbGw9IiMwZjM1NTciLz4KICAgIDxjaXJjbGUgY3g9IjkxMiIgY3k9IjIwOCIgcj0iMTIiIGZpbGw9IiMwZjM1NTciLz4KICAgIDxjaXJjbGUgY3g9Ijg4MCIgY3k9IjU2MCIgcj0iMTIiIGZpbGw9IiMwZjM1NTciLz4KICAgIDxjaXJjbGUgY3g9IjEwNzciIGN5PSI1OTciIHI9IjEyIiBmaWxsPSIjMGYzNTU3Ii8+CiAgPC9nPgogIDxnIG9wYWNpdHk9IjAuMyIgZmlsbD0iIzBmMzU1NyI+CiAgICA8Y2lyY2xlIGN4PSIxMDUiIGN5PSIxMjIiIHI9IjgiLz4KICAgIDxjaXJjbGUgY3g9IjIxNCIgY3k9IjExMiIgcj0iNSIvPgogICAgPGNpcmNsZSBjeD0iMTA0NSIgY3k9IjExMiIgcj0iNyIvPgogICAgPGNpcmNsZSBjeD0iMTExNSIgY3k9IjI4MCIgcj0iNSIvPgogICAgPGNpcmNsZSBjeD0iMTAwNCIgY3k9IjY2NSIgcj0iOCIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Infografisches Motiv mit Gehirn, Zuckerwuerfeln und neuronalen Markierungen" />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow">Wissenschaftlicher &Uuml;berblick</p>
+      <h1>Zucker in Ern&auml;hrung und Gehirn</h1>
+      <p class="lead">
+        Zucker liefert schnell Energie. Entscheidend sind Menge, Lebensmittelmatrix und Wirkung auf Gehirn, Blutzucker und Essverhalten.
+      </p>
+      <ul class="hero-points" aria-label="Kernthemen">
+        <li>Glukose und Energie</li>
+        <li>Dopamin und Lernen</li>
+        <li>Blutzucker und Konzentration</li>
+      </ul>
+    </div>
+  </header>
 
-    <button onclick="alert('Website funktioniert!')">
-      Klick mich
-    </button>
-  </div>
+  <nav aria-label="Hauptnavigation">
+    <div class="nav-inner">
+      <a href="#grundlagen">Grundlagen</a>
+      <a href="#quellen">Quellen</a>
+      <a href="#stoffwechsel">Stoffwechsel</a>
+      <a href="#nachweis">Nachweis</a>
+      <a href="#gehirn">Gehirn</a>
+      <a href="#belohnung">Belohnung</a>
+      <a href="#praevention">Pr&auml;vention</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Abschnitt 1: Begriffe und chemische Grundlagen -->
+    <section id="grundlagen" aria-labelledby="grundlagen-title">
+      <div class="section-inner split">
+        <div class="prose">
+          <p class="section-kicker">Abschnitt 1</p>
+          <h2 id="grundlagen-title">Chemische Grundlagen von Zucker</h2>
+          <p class="section-intro">
+            Zucker sind Kohlenhydrate. Ihre Wirkung h&auml;ngt von Struktur, Menge und Lebensmittelmatrix ab.
+          </p>
+          <p>
+            <span class="definition">Monosaccharide</span> sind Einfachzucker wie Glukose und Fruktose. <span class="definition">Disaccharide</span> bestehen aus zwei Zuckerbausteinen, etwa Saccharose. Ern&auml;hrungsphysiologisch wichtig ist der Unterschied zwischen Zucker in ganzen Lebensmitteln und freien Zuckern in S&uuml;&szlig;getr&auml;nken, Sirupen oder S&auml;ften [1].
+          </p>
+        </div>
+        <figure class="visual-frame">
+          <img class="bild-placeholder" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+WnVja2VyYXJ0ZW4gdW5kIE1vbGVrdWVsZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPlZlcmVpbmZhY2h0ZSBJbmZvZ3JhZmlrIHp1IEdsdWtvc2UsIEZydWt0b3NlIHVuZCBTYWNjaGFyb3NlLjwvZGVzYz4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGFuZWwiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTlmOGZiIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZjVkZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2MjAiIHJ4PSIyOCIgZmlsbD0idXJsKCNwYW5lbCkiLz4KICA8dGV4dCB4PSI2NCIgeT0iODIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzEyMzQzYiI+WnVja2VyYXJ0ZW4gaW0gVWViZXJibGljazwvdGV4dD4KICA8dGV4dCB4PSI2NiIgeT0iMTI0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0YzU5NjUiPkVpbmZhY2h6dWNrZXIgdmVyYmluZGVuIHNpY2ggenUgZ3JvZXNzZXJlbiBLb2hsZW5oeWRyYXRlbi48L3RleHQ+CgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwIDIwMCkiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjI3MCIgcng9IjE4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmUxZGUiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHRleHQgeD0iMjgiIHk9IjQ4IiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMTI2MTVmIj5HbHVrb3NlPC90ZXh0PgogICAgPHRleHQgeD0iMjgiIHk9IjgyIiBmb250LXNpemU9IjE4IiBmaWxsPSIjNTI2MTZkIj5Nb25vc2FjY2hhcmlkPC90ZXh0PgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDUgMTEyKSIgc3Ryb2tlPSIjMTI2MTVmIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9IiNlNmZiZjgiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjYwLDAgMTIwLDM1IDEyMCwxMDUgNjAsMTQwIDAsMTA1IDAsMzUiLz4KICAgICAgPGNpcmNsZSBjeD0iNjAiIGN5PSIwIiByPSIxMCIgZmlsbD0iI2Y0Yjk0MiIvPgogICAgICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIzNSIgcj0iMTAiIGZpbGw9IiNmNGI5NDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMTA1IiByPSIxMCIgZmlsbD0iI2Y0Yjk0MiIvPgogICAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjE0MCIgcj0iMTAiIGZpbGw9IiNmNGI5NDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMCIgY3k9IjEwNSIgcj0iMTAiIGZpbGw9IiNmNGI5NDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMCIgY3k9IjM1IiByPSIxMCIgZmlsbD0iI2Y0Yjk0MiIvPgogICAgPC9nPgogIDwvZz4KCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQ1IDIwMCkiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjI3MCIgcng9IjE4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmUxZGUiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHRleHQgeD0iMjgiIHk9IjQ4IiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjYjg0ZDJiIj5GcnVrdG9zZTwvdGV4dD4KICAgIDx0ZXh0IHg9IjI4IiB5PSI4MiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzUyNjE2ZCI+TW9ub3NhY2NoYXJpZDwvdGV4dD4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2IDExOCkiIHN0cm9rZT0iI2I4NGQyYiIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSIjZmZmMWU5Ij4KICAgICAgPHBvbHlnb24gcG9pbnRzPSI2NCwwIDEyNiw0NSAxMDMsMTE4IDI1LDExOCAyLDQ1Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iMCIgcj0iMTAiIGZpbGw9IiNmNGI5NDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMTI2IiBjeT0iNDUiIHI9IjEwIiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDxjaXJjbGUgY3g9IjEwMyIgY3k9IjExOCIgcj0iMTAiIGZpbGw9IiNmNGI5NDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMjUiIGN5PSIxMTgiIHI9IjEwIiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDxjaXJjbGUgY3g9IjIiIGN5PSI0NSIgcj0iMTAiIGZpbGw9IiNmNGI5NDIiLz4KICAgIDwvZz4KICA8L2c+CgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYxMCAyMDApIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIyNzAiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2ZlMWRlIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDx0ZXh0IHg9IjI4IiB5PSI0OCIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzBmMzU1NyI+U2FjY2hhcm9zZTwvdGV4dD4KICAgIDx0ZXh0IHg9IjI4IiB5PSI4MiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzUyNjE2ZCI+RGlzYWNjaGFyaWQ8L3RleHQ+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMCAxMjApIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjQyLDAgODQsMjQgODQsNzIgNDIsOTYgMCw3MiAwLDI0IiBzdHJva2U9IiMxMjYxNWYiIGZpbGw9IiNlNmZiZjgiLz4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIxMjAsNCAxNjQsMzYgMTQ4LDg4IDkyLDg4IDc2LDM2IiBzdHJva2U9IiNiODRkMmIiIGZpbGw9IiNmZmYxZTkiLz4KICAgICAgPHBhdGggZD0iTTg0IDUwaDM2IiBzdHJva2U9IiMwZjM1NTciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8Y2lyY2xlIGN4PSIxMDIiIGN5PSI1MCIgcj0iOCIgZmlsbD0iI2Y0Yjk0MiIgc3Ryb2tlPSJub25lIi8+CiAgICA8L2c+CiAgPC9nPgoKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MiA1MTgpIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjczOCIgaGVpZ2h0PSI1NiIgcng9IjE4IiBmaWxsPSIjMTIzNDNiIi8+CiAgICA8dGV4dCB4PSIyNiIgeT0iMzYiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPk1lcmtzYXR6OiBDaGVtaXNjaCBpc3QgWnVja2VyIEVuZXJnaWUsIGVybmFlaHJ1bmdzcGh5c2lvbG9naXNjaCB6YWVobGVuIE1lbmdlLCBGb3JtIHVuZCBMZWJlbnNtaXR0ZWxtYXRyaXguPC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==" alt="Infografik zu Glukose, Fruktose und Saccharose" />
+          <figcaption>Vereinfachte Darstellung von Mono- und Disacchariden.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Abschnitt 2: Ernaehrung, Quellen und Empfehlungen -->
+    <section id="quellen" aria-labelledby="quellen-title">
+      <div class="section-inner">
+        <p class="section-kicker">Abschnitt 2</p>
+        <h2 id="quellen-title">Zuckerquellen in der Ern&auml;hrung</h2>
+        <p class="section-intro">
+          Die Hauptfrage lautet nicht nur „wie viel Zucker?“, sondern auch „in welcher Form?“.
+        </p>
+        <p>
+          <span class="definition">Freie Zucker</span> sind zugesetzte Zucker sowie Zucker aus Honig, Sirup, Fruchtsaft und Konzentraten. H&auml;ufige Quellen sind Softdrinks, S&auml;fte, S&uuml;&szlig;waren, ges&uuml;&szlig;te Milchprodukte und verarbeitete Snacks. Leitlinien empfehlen, freie Zucker deutlich zu begrenzen [2].
+        </p>
+
+        <div class="fact-grid" aria-label="Kurze Fakten zu Zuckerquellen">
+          <div class="fact">
+            <strong>Getr&auml;nke</strong>
+            Fl&uuml;ssige Zucker liefern Energie, erzeugen aber oft nur geringe S&auml;ttigung.
+          </div>
+          <div class="fact">
+            <strong>Verarbeitung</strong>
+            Zucker wird auch f&uuml;r Textur, Haltbarkeit und Br&auml;unung eingesetzt.
+          </div>
+          <div class="fact">
+            <strong>Matrix</strong>
+            Die Lebensmittelmatrix beeinflusst Aufnahmegeschwindigkeit und S&auml;ttigung.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abschnitt 3: Verdauung, Blutzucker und hormonelle Regulation -->
+    <section id="stoffwechsel" aria-labelledby="stoffwechsel-title">
+      <div class="section-inner split">
+        <div class="prose">
+          <p class="section-kicker">Abschnitt 3</p>
+          <h2 id="stoffwechsel-title">Verdauung, Blutzucker und Insulin</h2>
+          <p class="section-intro">
+            Nach dem Essen gelangt Glukose ins Blut; Insulin steuert Aufnahme und Speicherung.
+          </p>
+          <p>
+            Kohlenhydrate werden zu Einfachzuckern gespalten. Glukose liefert &uuml;ber <span class="definition">ATP</span> schnell verf&uuml;gbare Zellenergie. <span class="definition">Insulin</span> hilft, Glukose aus dem Blut in Gewebe zu bringen und als Glykogen zu speichern [3].
+          </p>
+        </div>
+        <figure class="visual-frame">
+          <img class="bild-placeholder" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+Qmx1dHp1Y2tlci0gdW5kIEluc3VsaW5hbnR3b3J0PC90aXRsZT4KICA8ZGVzYyBpZD0iZGVzYyI+RGlhZ3JhbW0gbWl0IEJsdXR6dWNrZXItIHVuZCBJbnN1bGlua3VydmUgbmFjaCBlaW5lciBNYWhsemVpdC48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y3ZmJmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOGY3ZjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPHRleHQgeD0iNjQiIHk9Ijc4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxMjM0M2IiPk5hY2ggZGVyIE1haGx6ZWl0PC90ZXh0PgogIDx0ZXh0IHg9IjY2IiB5PSIxMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzRjNTk2NSI+R2x1a29zZSBzdGVpZ3QsIEluc3VsaW4gZXJsZWljaHRlcnQgQXVmbmFobWUgdW5kIFNwZWljaGVydW5nLjwvdGV4dD4KCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTUgMTc1KSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjkwIiBoZWlnaHQ9IjMzMCIgcng9IjE4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmUxZGUiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGxpbmUgeDE9IjcwIiB5MT0iMjcwIiB4Mj0iNjMwIiB5Mj0iMjcwIiBzdHJva2U9IiMyMjMyM2QiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPGxpbmUgeDE9IjcwIiB5MT0iMjcwIiB4Mj0iNzAiIHkyPSI0NSIgc3Ryb2tlPSIjMjIzMjNkIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgIDxnIHN0cm9rZT0iI2Q4ZTVlMSIgc3Ryb2tlLXdpZHRoPSIyIj4KICAgICAgPGxpbmUgeDE9IjcwIiB5MT0iMjE1IiB4Mj0iNjMwIiB5Mj0iMjE1Ii8+CiAgICAgIDxsaW5lIHgxPSI3MCIgeTE9IjE2MCIgeDI9IjYzMCIgeTI9IjE2MCIvPgogICAgICA8bGluZSB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2MzAiIHkyPSIxMDUiLz4KICAgICAgPGxpbmUgeDE9IjE4MCIgeTE9IjQ1IiB4Mj0iMTgwIiB5Mj0iMjcwIi8+CiAgICAgIDxsaW5lIHgxPSIyOTAiIHkxPSI0NSIgeDI9IjI5MCIgeTI9IjI3MCIvPgogICAgICA8bGluZSB4MT0iNDAwIiB5MT0iNDUiIHgyPSI0MDAiIHkyPSIyNzAiLz4KICAgICAgPGxpbmUgeDE9IjUxMCIgeTE9IjQ1IiB4Mj0iNTEwIiB5Mj0iMjcwIi8+CiAgICA8L2c+CiAgICA8cGF0aCBkPSJNNzAgMjM1IEMxMzAgMjMwIDE1MCAxMjAgMjI1IDEwMiBDMzE1IDgwIDM2MCAxNzggNDM1IDIwMyBDNTE1IDIzMCA1NzAgMjI0IDYzMCAyMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5NmI0MyIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik03MCAyNDggQzEzMCAyNDcgMTY1IDE4OCAyMjggMTc4IEMzMDAgMTY2IDM0MCA5NiA0MzAgMTIyIEM1MTUgMTQ2IDU2MCAyMDYgNjMwIDIyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTI2MTVmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iMjI1IiBjeT0iMTAyIiByPSIxMCIgZmlsbD0iI2Q5NmI0MyIvPgogICAgPGNpcmNsZSBjeD0iNDMwIiBjeT0iMTIyIiByPSIxMCIgZmlsbD0iIzEyNjE1ZiIvPgogICAgPHRleHQgeD0iNDIwIiB5PSI3NyIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTI2MTVmIj5JbnN1bGluPC90ZXh0PgogICAgPHRleHQgeD0iMjMwIiB5PSI4NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZDk2YjQzIj5CbHV0Z2x1a29zZTwvdGV4dD4KICAgIDx0ZXh0IHg9IjcwIiB5PSIzMDYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzUyNjE2ZCI+MCBtaW48L3RleHQ+CiAgICA8dGV4dCB4PSI1ODUiIHk9IjMwNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmaWxsPSIjNTI2MTZkIj4xODAgbWluPC90ZXh0PgogICAgPHRleHQgeD0iLTQiIHk9IjQyIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM1MjYxNmQiIHRyYW5zZm9ybT0icm90YXRlKC05MCAtNCA0MikiPktvbnplbnRyYXRpb248L3RleHQ+CiAgPC9nPgoKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MiA1MzUpIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMjIiIGZpbGw9IiNkOTZiNDMiLz4KICAgIDx0ZXh0IHg9IjU2IiB5PSIyOSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIyMzIzZCI+UmFzY2hlIEF1Zm5haG1lIGthbm4gaG9oZSBTcGl0emVuIGVyemV1Z2VuLjwvdGV4dD4KICAgIDxjaXJjbGUgY3g9IjQzOCIgY3k9IjIyIiByPSIyMiIgZmlsbD0iIzEyNjE1ZiIvPgogICAgPHRleHQgeD0iNDcyIiB5PSIyOSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIyMzIzZCI+QmFsbGFzdHN0b2ZmZSBicmVtc2VuIGRpZSBLdXJ2ZS48L3RleHQ+CiAgPC9nPgo8L3N2Zz4K" alt="Diagramm der Blutzucker- und Insulinantwort nach einer Mahlzeit" />
+          <figcaption>Modellhafte Kurven f&uuml;r Blutglukose und Insulin nach einer Mahlzeit.</figcaption>
+        </figure>
+      </div>
+
+      <div id="nachweis" class="section-inner video-card">
+        <h3>Glukose-Nachweis</h3>
+        <p>
+          Glukose l&auml;sst sich mit der Fehling-Probe oder Teststreifen sichtbar machen: Eine Farbreaktion zeigt an, ob reduzierender Zucker vorhanden ist. Das Video demonstriert den Ablauf direkt auf der Seite.
+        </p>
+        <div class="video-shell">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/bdJK5dXyr2s"
+            title="Video: Glukose-Nachweis"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a class="video-source" href="https://www.youtube.com/watch?v=bdJK5dXyr2s" target="_blank" rel="noopener noreferrer">Videoquelle: Glukose-Nachweis auf YouTube</a>
+      </div>
+    </section>
+
+    <!-- Abschnitt 4: Energieversorgung des Gehirns und Kognition -->
+    <section id="gehirn" aria-labelledby="gehirn-title">
+      <div class="section-inner">
+        <p class="section-kicker">Abschnitt 4</p>
+        <h2 id="gehirn-title">Glukose als Energiequelle des Gehirns</h2>
+        <p class="section-intro">
+          Das Gehirn braucht Energie, aber nicht dauerhaft hohe Zuckerzufuhr.
+        </p>
+        <p>
+          <span class="definition">Neuronen</span> sind Nervenzellen, die Informationen verarbeiten. Sie nutzen Glukose als wichtige Energiequelle f&uuml;r Signal&uuml;bertragung und Konzentration. Mehr Zucker bedeutet jedoch nicht automatisch bessere Leistung; stabiler Blutzucker ist entscheidender [4].
+        </p>
+      </div>
+    </section>
+
+    <!-- Abschnitt 5: Belohnungssystem, Dopamin und Essverhalten -->
+    <section id="belohnung" aria-labelledby="belohnung-title">
+      <div class="section-inner split">
+        <div class="prose">
+          <p class="section-kicker">Abschnitt 5</p>
+          <h2 id="belohnung-title">S&uuml;&szlig;e Reize, Dopamin und Belohnung</h2>
+          <p class="section-intro">
+            S&uuml;&szlig;er Geschmack ist auch ein Lernsignal.
+          </p>
+          <p>
+            <span class="definition">Dopamin</span> ist ein Neurotransmitter f&uuml;r Motivation, Lernen und erwartete Belohnung. Sehr s&uuml;&szlig;e, energiedichte Produkte k&ouml;nnen Gewohnheiten verst&auml;rken, besonders wenn sie st&auml;ndig verf&uuml;gbar sind [5].
+          </p>
+        </div>
+        <figure class="visual-frame">
+          <img class="bild-placeholder" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+RG9wYW1pbiB1bmQgQmVsb2hudW5nc3N5c3RlbTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPlNjaGVtYXRpc2NoZSBEYXJzdGVsbHVuZyB2b24gc3Vlc3NlbSBSZWl6LCBEb3BhbWluIHVuZCBCZWxvaG51bmdzbGVybmVuLjwvZGVzYz4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWVmN2ZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZjJlYSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxMCIgc3RkRGV2aWF0aW9uPSIxNCIgZmxvb2QtY29sb3I9IiMxMjM0M2IiIGZsb29kLW9wYWNpdHk9IjAuMTQiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYyMCIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDx0ZXh0IHg9IjY0IiB5PSI3OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQyIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMTIzNDNiIj5TdWVzc2UgUmVpemUgdW5kIEJlbG9obnVuZzwvdGV4dD4KICA8dGV4dCB4PSI2NiIgeT0iMTE4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0YzU5NjUiPkRvcGFtaW4gbWFya2llcnQgQmVkZXV0dW5nLCBFcndhcnR1bmcgdW5kIExlcm53ZXJ0LjwvdGV4dD4KCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTkwKSIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjIzMCIgaGVpZ2h0PSIzMDAiIHJ4PSIyMiIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHRleHQgeD0iMzQiIHk9IjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNkOTZiNDMiPlJlaXo8L3RleHQ+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MCA5NSkiPgogICAgICA8cmVjdCB4PSIwIiB5PSI4MiIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4IiByeD0iOSIgZmlsbD0iI2Y1YTE0MiIgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMjkgMTExKSIvPgogICAgICA8cmVjdCB4PSI1NCIgeT0iNDIiIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCIgcng9IjEwIiBmaWxsPSIjZjdiMTU3IiB0cmFuc2Zvcm09InJvdGF0ZSgxMyA4OCA3NikiLz4KICAgICAgPHJlY3QgeD0iMTAwIiB5PSIxMTgiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjEwIiBmaWxsPSIjZTg3OTJkIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgMTMxIDE0OSkiLz4KICAgICAgPGNpcmNsZSBjeD0iMTQ0IiBjeT0iMzAiIHI9IjE0IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNmNGI5NDIiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgICA8Y2lyY2xlIGN4PSIzOCIgY3k9IjM0IiByPSI5IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNmNGI5NDIiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPC9nPgogICAgPHRleHQgeD0iMzQiIHk9IjI2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmaWxsPSIjNTI2MTZkIj5HZXNjaG1hY2ssIEVuZXJnaWUsPC90ZXh0PgogICAgPHRleHQgeD0iMzQiIHk9IjI4NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmaWxsPSIjNTI2MTZkIj5FcndhcnR1bmc8L3RleHQ+CiAgPC9nPgoKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTUgMTcwKSIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogICAgPHBhdGggZD0iTTE4NSAxOGM3NSAwIDEzNiA2NiAxMzYgMTQ4IDAgMzMtMTAgNjMtMjggODggOSAxNyAxMyAzNiAxMyA1NiAwIDY3LTUzIDEyMi0xMTggMTIyLTI3IDAtNTItMTAtNzItMjctMTYgOS0zNCAxNC01NCAxNC02NyAwLTEyMS01Ny0xMjEtMTI3IDAtMjYgNy01MCAyMC03MC0xMy0yMi0yMC00OC0yMC03NkMtNTkgNjcgMiAzIDc3IDNjMjYgMCA1MCA3IDcwIDIxIDEyLTQgMjUtNiAzOC02eiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDdkYmU0IiBzdHJva2Utd2lkdGg9IjQiLz4KICAgIDxwYXRoIGQ9Ik01MiA5MWMtMzMgMjMtNDggNTQtNDUgOTIgMiAzMSAxOCA1NSA0OCA3Mi0yMiAyNy0yOSA1Ni0yMCA4OCAxMSA0MCAzOCA2NCA4MiA3MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2RkM2RjIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTE1MyA2NGMtMjMgMjEtMzEgNDctMjIgNzggMTAgMzcgMzcgNTcgODEgNjAtMzYgMjAtNTIgNTAtNDggOTAgMyAzOSAyMyA2OCA2MiA4NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2RkM2RjIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iMTQ1IiBjeT0iMjMwIiByPSIyMiIgZmlsbD0iI2Q5NmI0MyIvPgogICAgPGNpcmNsZSBjeD0iMjA2IiBjeT0iMTc4IiByPSIxNCIgZmlsbD0iI2Y0Yjk0MiIvPgogICAgPGNpcmNsZSBjeD0iOTIiIGN5PSIyODYiIHI9IjE0IiBmaWxsPSIjMTI2MTVmIi8+CiAgPC9nPgoKICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM0M2IiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0zMTAgMzM2IEMzNDAgMzE4IDM1NSAzMDYgMzg2IDI5MiIvPgogICAgPHBhdGggZD0iTTYyMCAyOTIgQzY2MCAyNzUgNjgwIDI1NCA3MjIgMjIyIi8+CiAgICA8cGF0aCBkPSJNNjEyIDQxMCBDNjY1IDQyOCA2OTQgNDUwIDczNSA0ODgiLz4KICA8L2c+CiAgPGcgZmlsbD0iIzEyMzQzYiI+CiAgICA8Y2lyY2xlIGN4PSIzODYiIGN5PSIyOTIiIHI9IjgiLz4KICAgIDxjaXJjbGUgY3g9IjcyMiIgY3k9IjIyMiIgcj0iOCIvPgogICAgPGNpcmNsZSBjeD0iNzM1IiBjeT0iNDg4IiByPSI4Ii8+CiAgPC9nPgoKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OTAgMTUwKSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEyMCIgcng9IjE4IiBmaWxsPSIjZmZmZmZmIi8+CiAgICA8dGV4dCB4PSIyNCIgeT0iNDgiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxMjYxNWYiPkRvcGFtaW48L3RleHQ+CiAgICA8dGV4dCB4PSIyNCIgeT0iNzgiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM1MjYxNmQiPk1vdGl2YXRpb248L3RleHQ+CiAgICA8dGV4dCB4PSIyNCIgeT0iMTAyIiBmb250LXNpemU9IjE4IiBmaWxsPSIjNTI2MTZkIj51bmQgTGVybmVuPC90ZXh0PgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OTAgNDIwKSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEyMCIgcng9IjE4IiBmaWxsPSIjZmZmZmZmIi8+CiAgICA8dGV4dCB4PSIyNCIgeT0iNDgiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNkOTZiNDMiPkdld29obmhlaXQ8L3RleHQ+CiAgICA8dGV4dCB4PSIyNCIgeT0iNzgiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM1MjYxNmQiPlJlaXogcGx1czwvdGV4dD4KICAgIDx0ZXh0IHg9IjI0IiB5PSIxMDIiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM1MjYxNmQiPldpZWRlcmhvbHVuZzwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=" alt="Schematische Darstellung von suessem Reiz, Dopamin und Gewohnheitsbildung" />
+          <figcaption>Dopamin markiert nicht nur Genuss, sondern auch Erwartung und Lernwert.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Abschnitt 6: Gesundheitliche Einordnung und praktische Praevention -->
+    <section id="praevention" aria-labelledby="praevention-title">
+      <div class="section-inner split">
+        <div class="prose">
+          <p class="section-kicker">Abschnitt 6</p>
+          <h2 id="praevention-title">Gesundheitliche Einordnung und Pr&auml;vention</h2>
+          <p class="section-intro">
+            Pr&auml;vention hei&szlig;t: weniger freie Zucker, bessere Routinen.
+          </p>
+          <p>
+            Hoher Konsum freier Zucker ist mit Karies, Gewichtszunahme und <span class="definition">kardiometabolischen</span> Risiken verbunden. Alltagstauglich helfen Wasser statt Softdrinks, unges&uuml;&szlig;te Basisprodukte, ganze Fr&uuml;chte statt Saft und ballaststoffreiche Kohlenhydrate [6].
+          </p>
+          <p class="callout">
+            Kurzform: Glukose ist n&uuml;tzlich, freie Zucker sollten bewusst begrenzt werden.
+          </p>
+        </div>
+        <figure class="visual-frame">
+          <img class="bild-placeholder" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+R2VoaXJuZnJldW5kbGljaGUgTGViZW5zbWl0dGVsYXVzd2FobDwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkluZm9ncmFmaWsgbWl0IFdhc3NlciwgQmVlcmVuLCBOdWVzc2UsIEZpc2NoIHVuZCBWb2xsa29ybiBhbHMgQWx0ZXJuYXRpdmVuIHp1IHZpZWwgZnJlaWVtIFp1Y2tlci48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YzZmJmNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmY4ZTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMTAiIHN0ZERldmlhdGlvbj0iMTQiIGZsb29kLWNvbG9yPSIjMTIzNDNiIiBmbG9vZC1vcGFjaXR5PSIwLjEyIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2MjAiIHJ4PSIyOCIgZmlsbD0idXJsKCNiZykiLz4KICA8dGV4dCB4PSI2NCIgeT0iNzgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzEyMzQzYiI+QmVzc2VyIHdhZWhsZW48L3RleHQ+CiAgPHRleHQgeD0iNjYiIHk9IjExOCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNGM1OTY1Ij5MZWJlbnNtaXR0ZWxtYXRyaXgsIEJhbGxhc3RzdG9mZmUgdW5kIFdhc3NlcmFudGVpbCB6YWVobGVuLjwvdGV4dD4KCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTgwKSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjMyMCIgcng9IjI0IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmUxZGUiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDggNTgpIj4KICAgICAgPGNpcmNsZSBjeD0iMzYiIGN5PSI3OCIgcj0iMzEiIGZpbGw9IiMyZDZjZGYiLz4KICAgICAgPGNpcmNsZSBjeD0iNzYiIGN5PSI1OCIgcj0iMjUiIGZpbGw9IiM0NTZiZTAiLz4KICAgICAgPGNpcmNsZSBjeD0iMTA0IiBjeT0iOTQiIHI9IjMwIiBmaWxsPSIjYzcyNzRkIi8+CiAgICAgIDxjaXJjbGUgY3g9IjE0MCIgY3k9IjcyIiByPSIyNCIgZmlsbD0iI2UyM2Q1YyIvPgogICAgICA8cGF0aCBkPSJNNzIgMjhjMzItMjIgNTUtMjEgODIgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjM3YTRiIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8dGV4dCB4PSIwIiB5PSIxODIiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxMjYxNWYiPkJlZXJlbjwvdGV4dD4KICAgICAgPHRleHQgeD0iMCIgeT0iMjE2IiBmb250LXNpemU9IjE5IiBmaWxsPSIjNTI2MTZkIj5CYWxsYXN0c3RvZmZlIHVuZDwvdGV4dD4KICAgICAgPHRleHQgeD0iMCIgeT0iMjQxIiBmb250LXNpemU9IjE5IiBmaWxsPSIjNTI2MTZkIj5Qb2x5cGhlbm9sZTwvdGV4dD4KICAgIDwvZz4KCiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTIgNTYpIj4KICAgICAgPHBhdGggZD0iTTUgOTBjODAtODIgMTcyLTc3IDIxMiA0LTUyIDQ1LTE1MSA1NS0yMTItNHoiIGZpbGw9IiNmNTdmNDUiIHN0cm9rZT0iI2I4NGQyYiIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMCA4OWM0Mi0zMiA5Ni0zMiAxNTAgMk02MiA2N2MyNCAyNSAyMiA1MS04IDc4TTExMCA1NmMxNyAzMSAxMiA2Mi0xNSA5Mk0xNTYgNjdjMTEgMjUgNyA0OC0xMSA3MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkMmJkIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8dGV4dCB4PSIwIiB5PSIxODQiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxMjYxNWYiPkZldHRyZWljaGVyIEZpc2NoPC90ZXh0PgogICAgICA8dGV4dCB4PSIwIiB5PSIyMTgiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiM1MjYxNmQiPk9tZWdhLTMtRmV0dHNhZXVyZW48L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjAiIHk9IjI0MyIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzUyNjE2ZCI+YWxzIFN0cnVrdHVyYmF1c3RlaW5lPC90ZXh0PgogICAgPC9nPgoKICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2MCA1MikiPgogICAgICA8cGF0aCBkPSJNNDggMjhjNDItMjQgOTItNiAxMTAgMzggMTcgNDEtMiA4OS00NCAxMDctNDIgMTgtOTAgMC0xMDgtNDItMTctMzkgMC04MiA0Mi0xMDN6IiBmaWxsPSIjYzY4YjQ1IiBzdHJva2U9IiM4NzU3MjQiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgICA8cGF0aCBkPSJNNTQgMzhjMzggMjYgNDQgNjQgMTggMTEyTTkyIDI0Yy05IDQyIDUgNzYgNDIgMTAyTTI3IDg4YzQxLTEyIDc4LTUgMTEzIDIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmN2Q2YTUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDx0ZXh0IHg9IjAiIHk9IjE4OCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzEyNjE1ZiI+TnVlc3NlPC90ZXh0PgogICAgICA8dGV4dCB4PSIwIiB5PSIyMjIiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiM1MjYxNmQiPnVuZ2VzYWV0dGlndGUgRmV0dGU8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjAiIHk9IjI0NyIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzUyNjE2ZCI+dW5kIE1pa3JvbmFlaHJzdG9mZmU8L3RleHQ+CiAgICA8L2c+CiAgPC9nPgoKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjYgNTM1KSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NDgiIGhlaWdodD0iNTYiIHJ4PSIxOCIgZmlsbD0iIzEyNjE1ZiIvPgogICAgPHRleHQgeD0iMjYiIHk9IjM2IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5QcmF4aXM6IGdhbnplIExlYmVuc21pdHRlbCBiZXZvcnp1Z2VuLCBTdWVzc2dldHJhZW5rZSBzZWx0ZW4gZWlucGxhbmVuLjwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=" alt="Infografik mit Beeren, Fisch und Nuessen als gehirnfreundliche Lebensmittelauswahl" />
+          <figcaption>Lebensmittel mit Ballaststoffen, Wasser und Mikron&auml;hrstoffen stabilisieren Essmuster.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Quizbereich: Instant Feedback mit direkter Loesungsaufdeckung -->
+    <section id="quiz" aria-labelledby="quiz-title">
+      <div class="section-inner">
+        <p class="section-kicker">Interaktiv</p>
+        <h2 id="quiz-title">Quiz mit Sofortfeedback</h2>
+        <p class="section-intro">
+          Eine Antwort anklicken: Die L&ouml;sung erscheint sofort.
+        </p>
+
+        <form id="quiz-form" class="quiz-wrap">
+          <fieldset class="quiz-card" data-correct="b" data-feedback="Ein Monosaccharid ist ein einzelner Zuckerbaustein; Glukose und Fruktose sind klassische Beispiele.">
+            <legend>1. Was ist ein Monosaccharid?</legend>
+            <div class="answers">
+              <label class="answer" data-option="a"><input type="radio" name="frage1" value="a" /> Ein Protein, das Zucker transportiert</label>
+              <label class="answer" data-option="b"><input type="radio" name="frage1" value="b" /> Ein Einfachzucker, der nicht weiter in kleinere Zuckerbausteine gespalten werden kann</label>
+              <label class="answer" data-option="c"><input type="radio" name="frage1" value="c" /> Ein Fettmolek&uuml;l mit s&uuml;&szlig;em Geschmack</label>
+              <label class="answer" data-option="d"><input type="radio" name="frage1" value="d" /> Ein Mineralstoff aus Getreideprodukten</label>
+            </div>
+            <p class="feedback" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="quiz-card" data-correct="c" data-feedback="Freie Zucker umfassen zugesetzte Zucker sowie Zucker in Honig, Sirupen, Fruchtsaeften und Konzentraten.">
+            <legend>2. Welche Aussage zu freien Zuckern ist korrekt?</legend>
+            <div class="answers">
+              <label class="answer" data-option="a"><input type="radio" name="frage2" value="a" /> Sie kommen ausschlie&szlig;lich in frischem Gem&uuml;se vor</label>
+              <label class="answer" data-option="b"><input type="radio" name="frage2" value="b" /> Sie enthalten keine Energie</label>
+              <label class="answer" data-option="c"><input type="radio" name="frage2" value="c" /> Sie umfassen zugesetzte Zucker sowie Zucker in Honig, Sirupen und Fruchts&auml;ften</label>
+              <label class="answer" data-option="d"><input type="radio" name="frage2" value="d" /> Sie werden im K&ouml;rper nicht aufgenommen</label>
+            </div>
+            <p class="feedback" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="quiz-card" data-correct="b" data-feedback="Beim Glukose-Nachweis zeigt eine Farbreaktion an, ob Glukose beziehungsweise reduzierender Zucker vorhanden ist.">
+            <legend>3. Was zeigt ein Glukose-Nachweis?</legend>
+            <div class="answers">
+              <label class="answer" data-option="a"><input type="radio" name="frage3" value="a" /> Die Menge an Dopamin im Gehirn</label>
+              <label class="answer" data-option="b"><input type="radio" name="frage3" value="b" /> Ob Glukose oder reduzierender Zucker vorhanden ist</label>
+              <label class="answer" data-option="c"><input type="radio" name="frage3" value="c" /> Den Fettgehalt eines Lebensmittels</label>
+              <label class="answer" data-option="d"><input type="radio" name="frage3" value="d" /> Die Anzahl der Kalorien ohne Messfehler</label>
+            </div>
+            <p class="feedback" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="quiz-card" data-correct="a" data-feedback="Glukose ist unter ueblichen Bedingungen eine wichtige Energiequelle fuer neuronale Prozesse.">
+            <legend>4. Warum ist Glukose f&uuml;r das Gehirn bedeutsam?</legend>
+            <div class="answers">
+              <label class="answer" data-option="a"><input type="radio" name="frage4" value="a" /> Sie ist unter &uuml;blichen Bedingungen eine wichtige Energiequelle f&uuml;r neuronale Prozesse</label>
+              <label class="answer" data-option="b"><input type="radio" name="frage4" value="b" /> Sie ersetzt dauerhaft Schlaf und Bewegung</label>
+              <label class="answer" data-option="c"><input type="radio" name="frage4" value="c" /> Sie ist ein Vitamin der B-Gruppe</label>
+              <label class="answer" data-option="d"><input type="radio" name="frage4" value="d" /> Sie kann vom K&ouml;rper nicht genutzt werden</label>
+            </div>
+            <p class="feedback" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="quiz-card" data-correct="c" data-feedback="Dopamin ist ein Neurotransmitter, der Motivation, Lernen und erwartete Belohnung mitsteuert.">
+            <legend>5. Welche Beschreibung von Dopamin ist am passendsten?</legend>
+            <div class="answers">
+              <label class="answer" data-option="a"><input type="radio" name="frage5" value="a" /> Ein Ballaststoff, der die Magenentleerung verlangsamt</label>
+              <label class="answer" data-option="b"><input type="radio" name="frage5" value="b" /> Ein Enzym, das Saccharose im Mund spaltet</label>
+              <label class="answer" data-option="c"><input type="radio" name="frage5" value="c" /> Ein Neurotransmitter, der an Motivation, Lernen und Belohnungsbewertung beteiligt ist</label>
+              <label class="answer" data-option="d"><input type="radio" name="frage5" value="d" /> Ein Spurenelement in S&uuml;&szlig;getr&auml;nken</label>
+            </div>
+            <p class="feedback" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="quiz-actions">
+            <button type="button" id="quiz-reset">Quiz zur&uuml;cksetzen</button>
+            <p id="quiz-ergebnis" aria-live="polite">Noch keine Frage beantwortet.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p><strong>Zucker in Ern&auml;hrung und Gehirn</strong></p>
+      <p>Zitationsnummern [1] bis [6] sind Platzhalter und k&ouml;nnen vom Projektteam den finalen Quellen zugeordnet werden.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* Instant-Feedback-Logik: Bei jeder Auswahl wird die Loesung direkt aufgedeckt. */
+    const quizForm = document.querySelector("#quiz-form");
+    const quizCards = Array.from(document.querySelectorAll(".quiz-card"));
+    const quizResult = document.querySelector("#quiz-ergebnis");
+    const resetButton = document.querySelector("#quiz-reset");
+
+    function labelForOption(value) {
+      return value.toUpperCase();
+    }
+
+    function updateQuizResult() {
+      const answeredCards = quizCards.filter((card) => card.dataset.answered === "true");
+      const correctCards = quizCards.filter((card) => card.dataset.state === "correct");
+
+      if (answeredCards.length === 0) {
+        quizResult.textContent = "Noch keine Frage beantwortet.";
+        return;
+      }
+
+      quizResult.textContent =
+        `${correctCards.length} von ${quizCards.length} Fragen aktuell richtig beantwortet.`;
+    }
+
+    function clearCardState(card) {
+      card.classList.remove("is-correct", "is-wrong");
+      card.dataset.answered = "false";
+      card.dataset.state = "";
+      card.querySelectorAll(".answer").forEach((answer) => {
+        answer.classList.remove("correct-answer", "wrong-answer");
+      });
+
+      const feedback = card.querySelector(".feedback");
+      feedback.textContent = "";
+      feedback.className = "feedback";
+    }
+
+    quizForm.addEventListener("change", function (event) {
+      if (!event.target.matches('input[type="radio"]')) {
+        return;
+      }
+
+      const card = event.target.closest(".quiz-card");
+      const selected = event.target.value;
+      const correct = card.dataset.correct;
+      const isCorrect = selected === correct;
+      const explanation = card.dataset.feedback;
+      const feedback = card.querySelector(".feedback");
+
+      clearCardState(card);
+      card.dataset.answered = "true";
+      card.dataset.state = isCorrect ? "correct" : "wrong";
+      card.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+      card.querySelectorAll(".answer").forEach((answer) => {
+        const option = answer.dataset.option;
+        if (option === correct) {
+          answer.classList.add("correct-answer");
+        }
+        if (option === selected && option !== correct) {
+          answer.classList.add("wrong-answer");
+        }
+      });
+
+      if (isCorrect) {
+        feedback.textContent = `Richtig. ${explanation}`;
+        feedback.classList.add("success");
+      } else {
+        feedback.textContent =
+          `Nicht ganz. Richtig ist Antwort ${labelForOption(correct)}. ${explanation}`;
+        feedback.classList.add("error");
+      }
+
+      updateQuizResult();
+    });
+
+    resetButton.addEventListener("click", function () {
+      quizForm.reset();
+      quizCards.forEach(clearCardState);
+      updateQuizResult();
+    });
+
+    quizCards.forEach(clearCardState);
+    updateQuizResult();
+  </script>
 </body>
 </html>
+
